@@ -17,8 +17,10 @@ Notes live in `notesServer_enc_dec/` (plaintext, never committed — see
 ./pull-notes.sh
 ```
 
-Both scripts prompt for the encryption password interactively. For
-automation, set it beforehand: `export ENCRYPTION_PASSWORD='your-password'`.
+Both scripts read the encryption password from the [`pass`](https://www.passwordstore.org/)
+entry `Security/motPassNotes` in the store `~/.password-store-autre` (override with
+`NOTES_PASS_ENTRY` / `NOTES_PASS_STORE`). If `pass` or the entry is unavailable they prompt
+interactively; `ENCRYPTION_PASSWORD` in the environment takes precedence.
 
 Files/folders inside `notesServer_enc_dec/.encryptignore` are excluded from
 the encrypted archive (e.g. `site/`, `mkdocs-env/`, `__pycache__/`).
